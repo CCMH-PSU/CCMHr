@@ -55,16 +55,27 @@ fetch_data <- function(data.year){
   working.dir <- getwd()
 
   # Error message for determine if working directory is accepted 
-  if(!grepl("CCMH - Documents", working.dir)){
-
-    stop("Your working directory must be within the CCMH - Documents folder. This function can only be used by individuals (typically CCMH staff) who have access to the CCMH - Documents folder.")
-
-  } else{
+  if (!grepl("CCMH - Documents", working.dir) && 
+      !grepl("OneDrive-ThePennsylvaniaStateUniversity-CCMH", working.dir)) {
+      
+    stop(
+      "Your working directory must be within the CCMH - Documents folder. ",
+      "This function can only be used by individuals (typically CCMH staff) ",
+      "who have access to the CCMH - Documents folder."
+    )
 
   }
 
   # Root directory 
+  if(grepl("CCMH - Documents", working.dir)){
+
   root.working.dir <- sub("^(.*?CCMH - Documents/).*", "\\1", working.dir)
+
+  } else if(grepl("OneDrive-ThePennsylvaniaStateUniversity-CCMH", working.dir)) {
+  
+  root.working.dir <- sub("^(.*?OneDrive-ThePennsylvaniaStateUniversity-CCMH/).*", "\\1", working.dir)
+  
+  }
 
   # Fetch data 
   if(data.year == "all"){
