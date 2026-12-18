@@ -5,16 +5,20 @@
 \alias{CCAPS34_cuts}
 \title{Create CCAPS-34 cut points}
 \usage{
-ccaps34_cuts(data, version = 2025, first = FALSE)
+ccaps34_cuts(data, version = 2026, first = FALSE, last = FALSE, quiet = FALSE)
 
-CCAPS34_cuts(data, version = 2025, first = FALSE)
+CCAPS34_cuts(data, version = 2026, first = FALSE, last = FALSE, quiet = FALSE)
 }
 \arguments{
 \item{data}{A data file containing CCAPS-34 subscales scores.}
 
-\item{version}{A numeric value to indicate the version of CCAPS cut point scores to use. Options include 2018, 2019, and 2025. By default, \code{2025}.}
+\item{version}{A numeric value to indicate the version of CCAPS cut point scores to use. Options include 2018, 2019, 2025, and 2026. By default, \code{2026}.}
 
-\item{first}{A logical argument that indicates if the cut points should be based on variables ending with "\_first" (e.g., Depression34_first; variables created by the CCAPS_change function). If \code{TRUE}, the cut points should be based on variable names ending with "\_first". By default, \code{FALSE}.}
+\item{first}{A logical argument that indicates if the cut points should be based on variables ending with "\_first" (e.g., Depression34_first; variables created by \code{\link[=CCAPS_change]{CCAPS_change()}}). If \code{TRUE}, the cut points are based on variable names ending with "\_first" and the resulting cut variables also carry the "\_first" suffix (e.g., Depression34_first_low_cut). By default, \code{FALSE}.}
+
+\item{last}{A logical argument that indicates if the cut points should be based on variables ending with "\_last" (e.g., Depression34_last; variables created by \code{\link[=CCAPS_change]{CCAPS_change()}}). If \code{TRUE}, the cut points are based on variable names ending with "\_last" and the resulting cut variables also carry the "\_last" suffix (e.g., Depression34_last_low_cut). By default, \code{FALSE}. \code{first} and \code{last} may both be \code{TRUE}, in which case both sets of cut variables are created.}
+
+\item{quiet}{A logical argument indicating whether to suppress the message describing which norms the cut points are based on. By default, \code{FALSE}.}
 }
 \value{
 A data frame with all the original data and several additional columns of cut scores.
@@ -23,5 +27,5 @@ A data frame with all the original data and several additional columns of cut sc
 Creates binary variables for CCAPS-34 subscales indicating whether each subscale score is equal to, below (0), or above (1) the low and high cut scores, respectively.
 }
 \note{
-If the data frame does not contain the proper CCAPS subscale names, it will return an error. Two different variables are created. Variables that end "\_low_cut" (e.g., "Depression34_low_cut") indicate whether or not the client's score was below (0) or above (1) the low cut. Variables that end "\_hi_cut" (e.g., "Depression34_hi_cut") indicate whether or not the client's score was below (0) or above (1) the high cut.
+If the data frame does not contain the proper CCAPS subscale names, it will return an error naming the missing columns. Two different variables are created for each scored subscale. Variables that end "\_low_cut" (e.g., "Depression34_low_cut") indicate whether or not the client's score was below (0) or above (1) the low cut. Variables that end "\_hi_cut" (e.g., "Depression34_hi_cut") indicate whether or not the client's score was below (0) or above (1) the high cut. When \code{first} and/or \code{last} are \code{TRUE}, the corresponding suffix is retained in the cut variable names (e.g., "Depression34_first_low_cut", "Depression34_last_hi_cut"), so both sets can coexist in a single data frame. When both \code{first} and \code{last} are \code{FALSE}, cut points are based on the unsuffixed subscale columns.
 }
